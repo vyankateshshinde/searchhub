@@ -1,5 +1,4 @@
 
-
 package com.codewalnut.searchhub.repository;
 
 import com.codewalnut.searchhub.model.Product;
@@ -60,12 +59,21 @@ class ProductSearchRepositoryIntegrationTest {
     }
 
     @Test
-    void shouldSearchByPartialProductName() {
+    void shouldSearchByNamePrefix() {
+        Page<Product> result = repository.search(
+                "alpha", null, PageRequest.of(0, 10)
+        );
+
+        assertEquals(3, result.getTotalElements());
+    }
+
+    @Test
+    void shouldNotMatchProductNameSuffix() {
         Page<Product> result = repository.search(
                 "drill", null, PageRequest.of(0, 10)
         );
 
-        assertEquals(2, result.getTotalElements());
+        assertEquals(0, result.getTotalElements());
     }
 
     @Test

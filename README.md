@@ -180,3 +180,14 @@ npm run lint
 - Search and pagination are handled by the backend.
 - MongoDB indexes are created for search and sorting.
 - The application does not include authentication or admin functionality.
+
+## AI Usage and Verification
+
+AI tools: ChatGPT was used for implementation guidance, code review, and debugging.
+
+Verification performed:
+- Backend automated tests using Maven.
+- Frontend automated tests using Vitest.
+- Frontend production build.
+- ESLint checks.
+- Manual API and UI testing.

@@ -33,9 +33,8 @@ public class ProductSearchRepositoryImpl implements ProductSearchRepository {
         Criteria criteria = Criteria.where("active").is(true);
 
         if (query != null && !query.isBlank()) {
-            String partialMatch = ".*" + Pattern.quote(query) + ".*";
-
-            criteria.and("nameKey").regex(partialMatch);
+            String prefixMatch = "^" + Pattern.quote(query);
+            criteria.and("nameKey").regex(prefixMatch);
         }
 
         if (category != null) {
